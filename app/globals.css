@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #080808;
+  --color-charcoal: #191919;
+  --color-gold: #d4b078;
+  --color-gold-light: #e4c797;
+  --color-ivory: #f5f0e8;
+  --color-white: #ffffff;
+  --color-muted: #a3a3a3;
+  /* Darker partners of the palette, for readable text and borders on ivory */
+  --color-ink: #191919;
+  --color-stone: #5c574f;
+  --color-edge: #8a8276;
+  --color-bronze: #a8803f;
+  --color-danger: #a3271c;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), Arial, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-black);
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    font-variant-numeric: lining-nums;
+  }
+  p { text-wrap: pretty; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-gold); }
+  ::selection { background: var(--color-gold); color: var(--color-black); }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+@utility section-y { padding-block: clamp(4rem, 8vw, 7rem); }
+@utility display-1 { font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 1; }
+@utility display-2 { font-size: clamp(2.25rem, 4vw, 3.5rem); }
+@utility display-3 { font-size: clamp(1.6rem, 2vw, 1.9rem); line-height: 1.15; }
+
+/* Hero entrance runs in CSS so it never waits for JavaScript */
+@keyframes line-up {
+  from { transform: translate3d(0, 105%, 0); }
+  to { transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes sheet-in { from { opacity: 0; transform: translate3d(0, -12px, 0); } }
+@keyframes sheet-out { to { opacity: 0; transform: translate3d(0, -12px, 0); } }
+
+.hero-line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.hero-line > span { display: block; animation: line-up 0.9s var(--ease-lux) both; animation-delay: var(--delay, 0s); }
+.hero-rise { animation: rise 0.8s var(--ease-lux) both; animation-delay: var(--delay, 0s); }
+.rule-draw { transform-origin: left; animation: draw 0.9s var(--ease-lux) both; }
+.sheet[data-state="open"] { animation: sheet-in 0.3s var(--ease-lux); }
+.sheet[data-state="closed"] { animation: sheet-out 0.2s ease-in forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
