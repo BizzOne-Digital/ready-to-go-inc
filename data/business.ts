@@ -5,7 +5,6 @@ export const business = {
   headline: "Executive Limousine Service for High-End Clients",
   description:
     "Executive limousine and luxury chauffeur service for discerning clients, from New York City to the Hamptons and beyond.",
-  contactPerson: "Kostas Kapsis",
   email: "Rtgoincorpusa@gmail.com",
   phoneDisplay: "+1 (347) 256-0426",
   phoneHref: "tel:+13472560426",

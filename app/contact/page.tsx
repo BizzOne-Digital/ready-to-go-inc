@@ -1,4 +1,4 @@
-import { Mail, Phone, UserRound } from "lucide-react";
+import { Mail, Phone, Building2 } from "lucide-react";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageHero } from "@/components/shared/page-hero";
@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 });
 
 const details = [
-  { icon: UserRound, label: "Contact", value: business.contactPerson },
+  { icon: Building2, label: "Company", value: business.wordmark },
   { icon: Phone, label: "Phone", value: business.phoneDisplay, href: business.phoneHref },
   { icon: Mail, label: "Email", value: business.email, href: `mailto:${business.email}` },
 ];
